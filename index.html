@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <title>Du lịch đồng tháp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="https://img.pikbest.com/origin/09/21/56/71MpIkbEsTHWI.png!sw800">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Roboto", Arial, sans-serif;
+      background: #fdf2f8;
+      /* nền hồng rất nhẹ */
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
+    /* HEADER */
+    .header {
+      background: #ffffff;
+      border-bottom: 1px solid #ffe4e6;
+      box-shadow: 0 0 10px rgba(244, 63, 94, 0.12);
+      margin-bottom: 24px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-img-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #f9a8d4;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #e11d48;
+    }
+
+    .logo-sub {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      color: #4b5563;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: #e11d48;
+      border-bottom-color: #e11d48;
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fdf2f8;
+      border: 1px solid #fecaca;
+    }
+
+    .nav-search input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13px;
+    }
+
+    /* SECTIONS */
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #be123c;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #ffe4e6;
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.10);
+    }
+
+    /* HERO GRID */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.6fr);
+      gap: 16px;
+      border: none;
+    }
+
+    .hero-left {
+      padding: 20px 22px 22px;
+    }
+
+    .hero-left h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-left h1 span {
+      color: #e11d48;
+    }
+
+    .hero-left p {
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ec4899, #f97373);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.5);
+    }
+
+    .btn-primary:hover {
+      background: #db2777;
+      transform: translateY(-1px) scale(1.01);
+    }
+
+    .hero-right {
+      padding: 18px;
+    }
+
+    .hero-right-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #be123c;
+    }
+
+    .hero-right-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    /* SMALL CARD (Địa điểm gợi ý) */
+    .small-card {
+      background: #fff1f2;
+      border-radius: 12px;
+      padding: 8px 8px 10px;
+      border: 1px solid #fecdd3;
+      box-shadow: 0 4px 10px rgba(248, 113, 113, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .small-card img {
+      height: 96px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+
+    .small-card-title {
+      font-weight: 600;
+      font-size: 13px;
+      color: #be123c;
+    }
+
+    .small-card-text {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .small-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(244, 63, 94, 0.30);
+      border-color: #fb7185;
+    }
+
+    /* DESTINATIONS */
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 14px;
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      border-radius: 14px;
+      border: 1px solid #fecaca;
+    }
+
+    .destination-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #ffe4e6;
+      box-shadow: 0 4px 12px rgba(248, 113, 113, 0.20);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      height: 100%;
+    }
+
+    .destination-card img {
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .destination-body {
+      padding: 10px 12px 12px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .destination-title {
+      font-weight: 600;
+      color: #b91c1c;
+    }
+
+    .destination-body p {
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .destination-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(239, 68, 68, 0.35);
+      border-color: #f97373;
+    }
+
+    /* FOOD */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .food-card {
+      background: #fff1f2;
+      border-radius: 14px;
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border: 1px solid #fecaca;
+      box-shadow: 0 4px 12px rgba(248, 113, 113, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      height: 100%;
+    }
+
+    .food-card img {
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+
+    .food-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #be123c;
+      margin-bottom: 2px;
+    }
+
+    .food-desc {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .food-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(236, 72, 153, 0.40);
+      border-color: #fb7185;
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 20px;
+      padding: 28px 16px 18px;
+      color: #f9fafb;
+      font-size: 14px;
+
+      background-image: url("https://vemekong.com/wp-content/uploads/2022/06/dong-thap-muoi-lotus-field-1a-1024x683.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      position: relative;
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.70);
+    }
+
+    .footer-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .footer-col {
+      flex: 1 1 220px;
+      min-width: 220px;
+    }
+
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      color: #fb7185;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    .footer-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      color: #f9fafb;
+    }
+
+    .footer-list {
+      list-style: none;
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    .footer-list li+li {
+      margin-top: 2px;
+    }
+
+    .footer-list span.label {
+      font-weight: 600;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(148, 163, 184, 0.5);
+      padding-top: 8px;
+      font-size: 12px;
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: center;
+    }
+
+    .footer-bottom a {
+      color: #f9a8d4;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .destination-grid,
+      .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .destination-grid,
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="logo-img-wrap">
+          <img src="https://img.pikbest.com/origin/09/21/56/71MpIkbEsTHWI.png!sw800" alt="Đồng Tháp Tour Logo">
+        </div>
+        <div class="logo-text">
+          <div class="logo">ĐỒNG THÁP TOUR</div>
+          <div class="logo-sub">Miền đất sen hồng – Tháp Mười, Sa Đéc, Cao Lãnh</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#gioi-thieu" class="active">Giới thiệu</a>
+        <a href="#noi-bat">Điểm nổi bật</a>
+        <a href="#am-thuc">Ẩm thực</a>
+        <a href="#lien-he">Liên hệ</a>
+
+        <div class="nav-search">
+          <input type="text" placeholder="Tìm tour Đồng Tháp…">
+          <span>🔍</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+
+    <section class="section" id="gioi-thieu">
+      <div class="card hero-grid">
+
+        <div class="hero-left">
+          <h1>
+            ĐỒNG THÁP MẾN YÊU<br>
+            <span>HƯƠNG SEN ĐỒNG THÁP MƯỜI</span>
+          </h1>
+          <p>
+            Đồng Tháp là điểm đến lý tưởng cho những ai yêu thiên nhiên và muốn trải nghiệm
+            cuộc sống miền Tây sông nước. Những cánh đồng sen bát ngát, làng hoa Sa Đéc,
+            rừng tràm Tràm Chim và ẩm thực dân dã sẽ mang đến cho bạn nhiều kỷ niệm khó quên.
+          </p>
+          <button class="btn-primary">Khám phá ngay</button>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-right-title">Địa điểm gợi ý</div>
+
+          <div class="hero-right-grid">
+
+            <div class="small-card">
+              <img
+                src="https://ik.imagekit.io/tvlk/blog/2022/03/khu-du-lich-sinh-thai-dong-sen-thap-muoi-1.jpg?tr=q-70,c-at_max,w-1000,h-600"
+                alt="Đồng sen Tháp Mười">
+              <div class="small-card-title">Đồng sen Tháp Mười</div>
+              <div class="small-card-text">Đầm sen bát ngát – biểu tượng của Đồng Tháp.</div>
+            </div>
+
+            <div class="small-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiBbMhY9OzaILJoDb2fPtHjGbKjrzT8gM_4A&s"
+                alt="Làng hoa Sa Đéc">
+              <div class="small-card-title">Làng hoa Sa Đéc</div>
+              <div class="small-card-text">Thiên đường hoa kiểng – rực rỡ quanh năm.</div>
+            </div>
+
+            <div class="small-card">
+              <img
+                src="https://dulichvietnam.com.vn/kinh-nghiem/wp-content/uploads/2019/04/kinh-nghiem-du-lich-vuon-quoc-gia-tram-chim-2.jpg"
+                alt="Vườn quốc gia Tràm Chim">
+              <div class="small-card-title">Vườn quốc gia Tràm Chim</div>
+              <div class="small-card-text">Thiên đường chim nước – nơi có sếu đầu đỏ.</div>
+            </div>
+
+            <div class="small-card">
+              <img
+                src="https://media.vietnamplus.vn/images/7255a701687d11cb8c6bbc58a6c8078549e7ed57a91373fffb27d2acd8d3cf0155702e6ec3aabe5f817ad5c73aa5e5d6/caucaolanh.jpg"
+                alt="Hoàng hôn trên sông Tiền">
+              <div class="small-card-title">Hoàng hôn sông Tiền</div>
+              <div class="small-card-text">Khung cảnh bình yên, thơ mộng.</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="noi-bat">
+      <h2 class="section-title">Địa điểm nổi bật</h2>
+
+      <div class="card destination-grid">
+
+        <article class="destination-card">
+          <img src="https://vietnamtourism.vn//imguploads/tourist/20Chuakienanung01.jpg" alt="Chùa Kiến An Cung">
+          <div class="destination-body">
+            <div class="destination-title">Chùa Kiến An Cung – Sa Đéc</div>
+            <p>Ngôi chùa cổ mang kiến trúc Hoa, di tích văn hóa nổi tiếng.</p>
+          </div>
+        </article>
+
+        <article class="destination-card">
+          <img src="https://cdn.vntrip.vn/cam-nang/wp-content/uploads/2018/05/cl.jpg" alt="Chợ đêm Cao Lãnh">
+          <div class="destination-body">
+            <div class="destination-title">Chợ đêm Cao Lãnh</div>
+            <p>Nhiều món ăn miền Tây và hoạt động vui chơi buổi tối.</p>
+          </div>
+        </article>
+
+        <article class="destination-card">
+          <img
+            src="https://dantocmiennui-media.baotintuc.vn/images/5c0c54f95c9777a45a8f5910a7a986a52e951568afe1311fc12ebc3f56f3d2ea13c0bf870dc24eea8eb6773386afefdef098f41a7e7039cc46575931d41e2805b68aa532438423e5504daabbc797c93a04451ee24326e4b74a9060d5c29a37c9/du-lich-dong-thap-vuon-quoc-gia-tram-chim-3-1.png.webp"
+            alt="Xuồng giữa rừng tràm">
+          <div class="destination-body">
+            <div class="destination-title">Trải nghiệm xuồng giữa rừng tràm</div>
+            <p>Đi xuồng len lỏi giữa rừng tràm xanh mát.</p>
+          </div>
+        </article>
+
+        <article class="destination-card">
+          <img
+            src="https://api.nongthonviet.com.vn/media/2024/02/01/65bb24d0cbf45379a3a41095_sequence_01.01_56_17_06.still159.jpg"
+            alt="Làng quê Đồng Tháp">
+          <div class="destination-body">
+            <div class="destination-title">Làng quê Đồng Tháp</div>
+            <p>Khung cảnh thanh bình, dân dã, mang hồn quê Nam Bộ.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="am-thuc">
+      <h2 class="section-title">Ẩm thực Đồng Tháp</h2>
+
+      <div class="card"
+        style="padding:14px 16px; background: linear-gradient(135deg,#fff1f2,#ffe4e6); border-color:#fecaca;">
+        <div class="food-grid">
+
+          <div class="food-card">
+            <img
+              src="https://bizweb.dktcdn.net/100/442/328/products/com-la-sen-chay-com-nieu-sai-gon.jpg?v=1721789865593"
+              alt="Cơm gói lá sen Đồng Tháp">
+            <div class="food-name">Cơm gói lá sen</div>
+            <div class="food-desc">Món ăn đặc trưng từ sen – thơm và thanh.</div>
+          </div>
+
+          <div class="food-card">
+            <img
+              src="https://api.nongthonviet.com.vn/media/60a63b795f2fd34dccbb5cfa_images1385064_150659688920120_dt1.jpg"
+              alt="Cá lóc nướng trui">
+            <div class="food-name">Cá lóc nướng trui</div>
+            <div class="food-desc">Đặc sản miền Tây – ăn kèm rau sống.</div>
+          </div>
+
+          <div class="food-card">
+            <img
+              src="https://imgs.vietnamnet.vn/Images/2016/09/29/14/20160929144523-dac-san-mua-nuoc-noi.jpg?width=0&s=yNLPtm7azInPokVvH0b8MA"
+              alt="Lẩu cá linh bông điên điển">
+            <div class="food-name">Lẩu cá linh – bông điên điển</div>
+            <div class="food-desc">Món lẩu mùa nước nổi nổi tiếng.</div>
+          </div>
+
+          <div class="food-card">
+            <img src="https://dayphache.edu.vn/wp-content/uploads/2016/05/che-hat-sen-nhan-nhuc.jpg" alt="Chè hạt sen">
+            <div class="food-name">Chè sen</div>
+            <div class="food-desc">Ngọt dịu, thanh mát – món tráng miệng yêu thích.</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+  </div>
+
+  <footer class="footer" id="lien-he">
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-col">
+          <div class="footer-logo">ĐỒNG THÁP TOUR</div>
+          <p class="footer-text">
+            Trang giới thiệu tham khảo về du lịch Đồng Tháp dành cho học sinh, sinh viên.
+            Nội dung mô phỏng theo phong cách cổng thông tin du lịch của tỉnh.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-title">Thông tin liên hệ</div>
+          <ul class="footer-list">
+            <li><span class="label">Đơn vị:</span> Trường THPT Lai Vung 1</li>
+            <li><span class="label">Địa chỉ:</span> ĐT851, Long Thuận, Long Hậu, Lai Vung, Đồng Tháp</li>
+            <li><span class="label">Điện thoại:</span> 0987 654 331 - 0123 456 777</li>
+            <li><span class="label">Email:</span> laivung1@gmail.com</li>
+            <li><span class="label">Website:</span> laivung1.com</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-title">Hỗ trợ du lịch</div>
+          <ul class="footer-list">
+            <li><span class="label">Hotline du lịch:</span> 1800 1162</li>
+            <li><span class="label">Email hỗ trợ:</span> ttptdl@gmail.com</li>
+          </ul>
+          <p class="footer-text" style="margin-top:6px;">
+            Theo dõi thông tin du lịch Đồng Tháp trên Fanpage, Zalo OA, website chính thức.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 ĐỒNG THÁP TOUR – Trang giới thiệu phục vụ mục đích học tập & tham khảo.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
